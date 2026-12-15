@@ -41,10 +41,17 @@ foundations/    Neural network primitives built from scratch
 ## Quick Start
 
 ```bash
-pip install -r requirements.txt
-python train.py
-python generate.py
+uv venv
+uv pip install -r requirements.txt
+uv run python main.py              # trains on Tiny Shakespeare, then samples text
+uv run python main.py --steps 300  # quick run (~3 min on CPU)
+uv run python sample.py --prompt "ROMEO:"  # generate from the saved model
 ```
+
+`main.py` downloads Tiny Shakespeare on first run, builds a character vocabulary with
+`data/vocab.py`, trains `model/gpt.py` with AdamW, saves the weights to `checkpoints/gpt.pt`
+and prints a 500-character sample. `sample.py` loads that checkpoint to generate more text.
+`train.py` and `generate.py` are the original course solutions, kept as reference.
 
 ## Course
 
